@@ -712,6 +712,9 @@ vendor/lib64/libtinyxml2_1.so|ae0c9190fd54c18a6c28dfccdfd29655abcb08de
 
 # Display - panel calibration for the taro QDCM, from TheMuppets xiaomi/marble lineage-24.0 (same 36_02_0a panel)
 vendor/etc/display/qdcm_calib_data_xiaomi_36_02_0a_video_mode_dsc_dsi_panel.json|97475b0cce063052c7f7f3dae69ac3b6155a5410
+# 42_0d_0b has no JSON calibration anywhere: the 36_02_0a one above with its panel key renamed.
+# Its default hal_native mode is the same as 36_02_0a in redwood's own XML calibration.
+vendor/etc/display/qdcm_calib_data_xiaomi_42_0d_0b_video_mode_dsc_dsi_panel.json|af72aa6c91e1b6670b8ff9324f87702df45e601b
 
 # Display - from sunstone OS2.0.5.0.UMQMIXM
 vendor/etc/display/DPU660.xml|b26dd73e361546d89bf3d7082a471703dc6ac2cb
