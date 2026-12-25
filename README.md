@@ -11,7 +11,7 @@ It was released in February 2023.
 
 This branch builds PixelOS 17 (`custom_redwood`) and LineageOS
 (`lineage_redwood`) on the 6.18 kernel prebuilt
-([device_xiaomi_redwood-kernel-6.18](https://github.com/Suvkernel/device_xiaomi_redwood-kernel-6.18)),
+([device_xiaomi_redwood-kernel-6.18](https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood-kernel-6.18)),
 with the vendor blobs from
 [android_vendor_xiaomi_redwood_pixelos](https://github.com/suvojeet-sengupta/android_vendor_xiaomi_redwood_pixelos),
 Dolby from [hardware_dolby](https://github.com/suvojeet-sengupta/hardware_dolby)
