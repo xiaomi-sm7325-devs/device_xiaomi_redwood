@@ -8,13 +8,15 @@
 # It adds the redwood local manifest, syncs the redwood repos and checks that
 # the device tree, the 7.3 kernel prebuilt, the vendor blobs, Dolby and the
 # MIUI camera are in place. A path the ROM's own manifest already has is left
-# to the ROM, except hardware/dolby: that one is always ours. The release keys
-# aren't touched: put them in vendor/lineage-priv/keys yourself.
+# to the ROM, except Dolby and the sm8350 audio HAL: those are always ours. The
+# release keys aren't touched: put them in vendor/lineage-priv/keys yourself.
 
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
 LOCAL=.repo/local_manifests/redwood.xml
+# Paths that replace the ROM's project instead of giving way to it
+OURS="hardware/dolby hardware/qcom-caf/sm8350/audio"
 
 die() { echo "setup: $*" >&2; exit 1; }
 
@@ -33,9 +35,9 @@ rom_name() {
 for path in $(grep -oE 'path="[^"]+"' "$LOCAL" | cut -d'"' -f2); do
     name=$(rom_name "$path")
     [ -n "$name" ] || continue
-    if [ "$path" = hardware/dolby ]; then
+    if [[ " $OURS " == *" $path "* ]]; then
         sed -i "s|^</manifest>|  <remove-project name=\"$name\" />\n</manifest>|" "$LOCAL"
-        echo "    hardware/dolby: replacing the ROM's $name with ours"
+        echo "    $path: replacing the ROM's $name with ours"
     else
         sed -i "\|path=\"$path\"|d" "$LOCAL"
         echo "    $path comes from the ROM's manifest"
@@ -53,6 +55,8 @@ grep -q "redwood-kernel-7.3" device/xiaomi/redwood/BoardConfig.mk ||
     die "no 7.3 kernel in device/xiaomi/redwood-kernel-7.3"
 [ -f vendor/xiaomi/redwood/redwood-vendor.mk ] || die "no vendor blobs in vendor/xiaomi/redwood"
 [ -f hardware/dolby/dolby.mk ] || die "no Dolby in hardware/dolby"
+grep -q USECASE_AUDIO_PLAYBACK_SPATIALIZER hardware/qcom-caf/sm8350/audio/hal/audio_hw.h ||
+    die "hardware/qcom-caf/sm8350/audio isn't the redwood audio HAL; check $LOCAL"
 [ -f hardware/redwood-compat/Android.bp ] || die "no redwood compat shims in hardware/redwood-compat"
 [ -f vendor/xiaomi/redwood-miuicamera/device.mk ] ||
     echo "    note: no MIUI camera in vendor/xiaomi/redwood-miuicamera, building without it"
