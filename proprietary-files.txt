@@ -693,6 +693,7 @@ vendor/lib64/libmi-stc-HW-modulate.so
 # Display - SDM and color blobs from TheMuppets xiaomi/sm8450-common lineage-24.0 (taro),
 # for the sm8450 composer that redwood builds from xiaomi-sm7325-devs/android_hardware_qcom_display
 vendor/lib64/libdigital-dimming.so|66506a386dc80da0994c9d4aeac34edfc1830c5c
+vendor/lib64/libdisp-aba.so|f77d25d1e56378d6b3ec6f4d671113e45fbeba7e
 vendor/lib64/libdisplayqos.so|f5620aafca45f8f5c89e5af5d808bd20602a4654
 vendor/lib64/libdisplayskuutils.so|405e2456d79c8e0118efb9ade2d8a8d82565af5c
 vendor/lib64/libdpps.so|5d3e5f10ce5adff610e67acd837b19a551412876
@@ -730,7 +731,6 @@ vendor/bin/ppd
 vendor/bin/qdcmss
 vendor/etc/init/qdcmss.rc
 vendor/etc/init/vendor.display.color@1.0-service.rc
-vendor/lib64/libdisp-aba.so
 vendor/lib64/vendor.display.color@1.0.so
 vendor/lib64/vendor.display.color@1.1.so
 vendor/lib64/vendor.display.color@1.2.so
