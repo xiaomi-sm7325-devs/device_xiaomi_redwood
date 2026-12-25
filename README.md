@@ -5,8 +5,8 @@ with the 6.18 kernel prebuilt.
 
 | Path | Repo |
 | --- | --- |
-| device/xiaomi/redwood | [Suvkernel/device_xiaomi_redwood](https://github.com/Suvkernel/device_xiaomi_redwood) `seventeen` |
-| device/xiaomi/redwood-kernel-6.18 | [Suvkernel/device_xiaomi_redwood-kernel-6.18](https://github.com/Suvkernel/device_xiaomi_redwood-kernel-6.18) `main` |
+| device/xiaomi/redwood | [xiaomi-sm7325-devs/device_xiaomi_redwood](https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood) `seventeen` |
+| device/xiaomi/redwood-kernel-6.18 | [xiaomi-sm7325-devs/device_xiaomi_redwood-kernel-6.18](https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood-kernel-6.18) `main` |
 | vendor/xiaomi/redwood | [suvojeet-sengupta/vendor_xiaomi_redwood_pixelos](https://github.com/suvojeet-sengupta/vendor_xiaomi_redwood_pixelos) `seventeen` |
 | vendor/xiaomi/redwood-miuicamera | [genie1997/redwood_miuicamera](https://github.com/genie1997/redwood_miuicamera) `seventeen` |
 | hardware/dolby | [suvojeet-sengupta/hardware_dolby](https://github.com/suvojeet-sengupta/hardware_dolby) `moto/dolby-dolbyvision` |
@@ -19,7 +19,7 @@ with the 6.18 kernel prebuilt.
 mkdir pixelos && cd pixelos
 repo init -u https://github.com/PixelOS-AOSP/android_manifest.git -b seventeen --git-lfs
 repo sync -c -j8 --force-sync --no-tags
-git clone -b seventeen-setup https://github.com/Suvkernel/device_xiaomi_redwood ~/redwood-pixelos-setup
+git clone -b seventeen-setup https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood ~/redwood-pixelos-setup
 ~/redwood-pixelos-setup/setup.sh
 ~/redwood-pixelos-setup/build.sh -i
 ```

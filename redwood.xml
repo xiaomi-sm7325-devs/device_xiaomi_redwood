@@ -3,9 +3,9 @@
   <remote name="redwood-github" fetch="https://github.com" />
 
   <!-- redwood -->
-  <project path="device/xiaomi/redwood" name="suvojeet-sengupta/device_xiaomi_redwood" remote="redwood-github" revision="seventeen" />
+  <project path="device/xiaomi/redwood" name="xiaomi-sm7325-devs/device_xiaomi_redwood" remote="redwood-github" revision="seventeen" />
   <!-- 6.18.33-Suvkernel, ACK android17-6.18 + the lahaina platform -->
-  <project path="device/xiaomi/redwood-kernel-6.18" name="Suvkernel/device_xiaomi_redwood-kernel-6.18" remote="redwood-github" revision="main" clone-depth="1" />
+  <project path="device/xiaomi/redwood-kernel-6.18" name="xiaomi-sm7325-devs/device_xiaomi_redwood-kernel-6.18" remote="redwood-github" revision="main" clone-depth="1" />
   <project path="vendor/xiaomi/redwood" name="suvojeet-sengupta/vendor_xiaomi_redwood_pixelos" remote="redwood-github" revision="seventeen" clone-depth="1" />
   <project path="vendor/xiaomi/redwood-miuicamera" name="genie1997/redwood_miuicamera" remote="redwood-github" revision="seventeen" clone-depth="1" />
   <project path="hardware/xiaomi" name="LineageOS/android_hardware_xiaomi" remote="redwood-github" revision="lineage-24.0" />
