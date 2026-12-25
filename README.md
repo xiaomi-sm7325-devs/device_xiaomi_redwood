@@ -5,8 +5,8 @@ Scripts to build Evolution X (`cnb`, Android 17) for the POCO X5 Pro 5G
 
 | Path | Repo |
 | --- | --- |
-| device/xiaomi/redwood | [Suvkernel/device_xiaomi_redwood](https://github.com/Suvkernel/device_xiaomi_redwood) `evox` |
-| device/xiaomi/redwood-kernel-6.18 | [Suvkernel/device_xiaomi_redwood-kernel-6.18](https://github.com/Suvkernel/device_xiaomi_redwood-kernel-6.18) `main` |
+| device/xiaomi/redwood | [xiaomi-sm7325-devs/device_xiaomi_redwood](https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood) `evox` |
+| device/xiaomi/redwood-kernel-6.18 | [xiaomi-sm7325-devs/device_xiaomi_redwood-kernel-6.18](https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood-kernel-6.18) `main` |
 | vendor/xiaomi/redwood | [suvojeet-sengupta/vendor_xiaomi_redwood_pixelos](https://github.com/suvojeet-sengupta/vendor_xiaomi_redwood_pixelos) `seventeen` |
 | vendor/xiaomi/redwood-miuicamera | [genie1997/redwood_miuicamera](https://github.com/genie1997/redwood_miuicamera) `seventeen` |
 | hardware/dolby | [suvojeet-sengupta/hardware_dolby](https://github.com/suvojeet-sengupta/hardware_dolby) `moto/dolby-dolbyvision` |
@@ -20,7 +20,7 @@ Scripts to build Evolution X (`cnb`, Android 17) for the POCO X5 Pro 5G
 mkdir evox && cd evox
 repo init -u https://github.com/Evolution-X/manifest -b cnb --git-lfs
 repo sync -c -j8 --force-sync --no-tags
-git clone -b evox-setup https://github.com/Suvkernel/device_xiaomi_redwood ~/redwood-evox-setup
+git clone -b evox-setup https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood ~/redwood-evox-setup
 ~/redwood-evox-setup/setup.sh
 ~/redwood-evox-setup/build.sh -i
 ```

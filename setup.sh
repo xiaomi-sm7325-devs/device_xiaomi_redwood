@@ -22,8 +22,8 @@ die() { echo "setup: $*" >&2; exit 1; }
 GH=https://github.com
 # path  repo  branch  depth (0 = full history)
 REPOS="
-device/xiaomi/redwood             Suvkernel/device_xiaomi_redwood                    evox                   0
-device/xiaomi/redwood-kernel-6.18 Suvkernel/device_xiaomi_redwood-kernel-6.18        main                   1
+device/xiaomi/redwood             xiaomi-sm7325-devs/device_xiaomi_redwood                    evox                   0
+device/xiaomi/redwood-kernel-6.18 xiaomi-sm7325-devs/device_xiaomi_redwood-kernel-6.18        main                   1
 vendor/xiaomi/redwood             suvojeet-sengupta/vendor_xiaomi_redwood_pixelos    seventeen              1
 vendor/xiaomi/redwood-miuicamera  genie1997/redwood_miuicamera                       seventeen              1
 hardware/xiaomi                   LineageOS/android_hardware_xiaomi                  lineage-24.0           1
