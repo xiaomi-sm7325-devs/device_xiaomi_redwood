@@ -11,7 +11,7 @@ It was released in February 2023.
 
 This branch builds PixelOS 17 (`custom_redwood`) and LineageOS
 (`lineage_redwood`) on the 6.18 kernel prebuilt
-([device_xiaomi_redwood-kernel-6.18](https://github.com/Suvkernel/device_xiaomi_redwood-kernel-6.18)),
+([device_xiaomi_redwood-kernel-6.18](https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood-kernel-6.18)),
 with the vendor blobs from
 [android_vendor_xiaomi_redwood_pixelos](https://github.com/suvojeet-sengupta/android_vendor_xiaomi_redwood_pixelos),
 Dolby from [hardware_dolby](https://github.com/suvojeet-sengupta/hardware_dolby)
@@ -23,7 +23,7 @@ The `seventeen-setup` branch has the local manifest and the scripts:
 ```bash
 repo init -u https://github.com/PixelOS-AOSP/android_manifest.git -b seventeen --git-lfs
 repo sync -c -j8 --force-sync --no-tags
-git clone -b seventeen-setup https://github.com/Suvkernel/device_xiaomi_redwood ~/redwood-pixelos-setup
+git clone -b seventeen-setup https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood ~/redwood-pixelos-setup
 ~/redwood-pixelos-setup/setup.sh
 ~/redwood-pixelos-setup/build.sh -i
 ```
@@ -34,7 +34,7 @@ android17-6.18 module (KMI android17-6.18, chosen by hand).
 ### Updates
 
 The Updater reads its feed, changelog and maintainer info from the
-[`ota`](https://github.com/Suvkernel/device_xiaomi_redwood/tree/ota) branch,
+[`ota`](https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood/tree/ota) branch,
 so a push there is a release; its README says how to make the entries.
 
 ### Device settings
