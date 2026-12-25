@@ -5,12 +5,12 @@ with the 7.3 kernel prebuilt.
 
 | Path | Repo |
 | --- | --- |
-| device/xiaomi/redwood | [Suvkernel/device_xiaomi_redwood](https://github.com/Suvkernel/device_xiaomi_redwood) `seventeen-qpr2` |
-| device/xiaomi/redwood-kernel-7.3 | [Suvkernel/device_xiaomi_redwood-kernel-7.3](https://github.com/Suvkernel/device_xiaomi_redwood-kernel-7.3) `main` |
+| device/xiaomi/redwood | [xiaomi-sm7325-devs/device_xiaomi_redwood](https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood) `seventeen-qpr2` |
+| device/xiaomi/redwood-kernel-7.3 | [xiaomi-sm7325-devs/device_xiaomi_redwood-kernel-7.3](https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood-kernel-7.3) `main` |
 | vendor/xiaomi/redwood | [suvojeet-sengupta/vendor_xiaomi_redwood_pixelos](https://github.com/suvojeet-sengupta/vendor_xiaomi_redwood_pixelos) `seventeen-qpr2` |
 | vendor/xiaomi/redwood-miuicamera | [suvojeet-sengupta/redwood_miuicamera](https://github.com/suvojeet-sengupta/redwood_miuicamera) `seventeen-qpr2` |
-| hardware/dolby | [Suvkernel/hardware_dolby](https://github.com/Suvkernel/hardware_dolby) `moto/dolby-dolbyvision` |
-| hardware/qcom-caf/sm8350/audio | [Suvkernel/android_hardware_qcom_audio](https://github.com/Suvkernel/android_hardware_qcom_audio) `seventeen-qpr2-caf-sm8350` |
+| hardware/dolby | [xiaomi-sm7325-devs/hardware_dolby](https://github.com/xiaomi-sm7325-devs/hardware_dolby) `moto/dolby-dolbyvision` |
+| hardware/qcom-caf/sm8350/audio | [xiaomi-sm7325-devs/android_hardware_qcom_audio](https://github.com/xiaomi-sm7325-devs/android_hardware_qcom_audio) `seventeen-qpr2-caf-sm8350` |
 | hardware/redwood-compat | [suvojeet-sengupta/android_hardware_redwood_compat](https://github.com/suvojeet-sengupta/android_hardware_redwood_compat) `seventeen` |
 | hardware/xiaomi | [LineageOS/android_hardware_xiaomi](https://github.com/LineageOS/android_hardware_xiaomi) `lineage-24.0` |
 
@@ -20,7 +20,7 @@ with the 7.3 kernel prebuilt.
 mkdir pixelos && cd pixelos
 repo init -u https://github.com/PixelOS-AOSP/android_manifest.git -b seventeen-qpr2 --git-lfs
 repo sync -c -j8 --force-sync --no-tags
-git clone -b seventeen-qpr2-setup https://github.com/Suvkernel/device_xiaomi_redwood ~/redwood-pixelos-setup
+git clone -b seventeen-qpr2-setup https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood ~/redwood-pixelos-setup
 ~/redwood-pixelos-setup/setup.sh
 ~/redwood-pixelos-setup/build.sh -i
 ```

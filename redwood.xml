@@ -3,16 +3,16 @@
   <remote name="redwood-github" fetch="https://github.com" />
 
   <!-- redwood -->
-  <project path="device/xiaomi/redwood" name="suvojeet-sengupta/device_xiaomi_redwood" remote="redwood-github" revision="seventeen-qpr2" />
+  <project path="device/xiaomi/redwood" name="xiaomi-sm7325-devs/device_xiaomi_redwood" remote="redwood-github" revision="seventeen-qpr2" />
   <!-- 7.3.6-android18-Suvkernel, ACK android18-7.3 + the lahaina platform.
        main has root built in, noroot is the same kernel without it. -->
-  <project path="device/xiaomi/redwood-kernel-7.3" name="Suvkernel/device_xiaomi_redwood-kernel-7.3" remote="redwood-github" revision="main" clone-depth="1" />
+  <project path="device/xiaomi/redwood-kernel-7.3" name="xiaomi-sm7325-devs/device_xiaomi_redwood-kernel-7.3" remote="redwood-github" revision="main" clone-depth="1" />
   <project path="vendor/xiaomi/redwood" name="suvojeet-sengupta/vendor_xiaomi_redwood_pixelos" remote="redwood-github" revision="seventeen-qpr2" clone-depth="1" />
   <project path="vendor/xiaomi/redwood-miuicamera" name="suvojeet-sengupta/redwood_miuicamera" remote="redwood-github" revision="seventeen-qpr2" clone-depth="1" />
   <project path="hardware/xiaomi" name="LineageOS/android_hardware_xiaomi" remote="redwood-github" revision="lineage-24.0" />
-  <project path="hardware/dolby" name="Suvkernel/hardware_dolby" remote="redwood-github" revision="moto/dolby-dolbyvision" clone-depth="1" />
+  <project path="hardware/dolby" name="xiaomi-sm7325-devs/hardware_dolby" remote="redwood-github" revision="moto/dolby-dolbyvision" clone-depth="1" />
   <!-- The Qualcomm audio HAL with the spatializer usecase, built in place of the stock blob -->
-  <project path="hardware/qcom-caf/sm8350/audio" name="Suvkernel/android_hardware_qcom_audio" remote="redwood-github" revision="seventeen-qpr2-caf-sm8350" />
+  <project path="hardware/qcom-caf/sm8350/audio" name="xiaomi-sm7325-devs/android_hardware_qcom_audio" remote="redwood-github" revision="seventeen-qpr2-caf-sm8350" />
   <!-- PixelOS source patches, applied by its vendorsetup.sh at envsetup -->
   <project path="device/xiaomi/redwood-patches" name="suvojeet-sengupta/device_xiaomi_redwood-patches" remote="redwood-github" revision="pixelos-qpr2" />
   <!-- root-namespace shims hardware/dolby expects (libcodec2_hidl_shim) -->
