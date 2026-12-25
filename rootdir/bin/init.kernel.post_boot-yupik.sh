@@ -84,7 +84,7 @@ function configure_memory_parameters() {
 	fi
 }
 
-# The 6.18 kernel schedules with PELT, schedutil and the CASS module. WALT,
+# The 7.3 kernel schedules with PELT, schedutil and the CASS module. WALT,
 # core control, input boost and the WALT schedutil tunables don't exist.
 # Memory and L3 DCVS come from the device tree (bus_dcvs), the 5.4 memlat
 # and bw_hwmon devfreq nodes are gone.

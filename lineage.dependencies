@@ -9,8 +9,8 @@
   },
   {
     "remote": "github",
-    "repository": "suvojeet-sengupta/device_xiaomi_redwood-kernel-6.18",
-    "target_path": "device/xiaomi/redwood-kernel-6.18",
+    "repository": "Suvkernel/device_xiaomi_redwood-kernel-7.3",
+    "target_path": "device/xiaomi/redwood-kernel-7.3",
     "branch": "main"
   }
 ]

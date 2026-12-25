@@ -5,7 +5,7 @@
 #
 
 DEVICE_PATH := device/xiaomi/redwood
-KERNEL_PATH := device/xiaomi/redwood-kernel-6.18
+KERNEL_PATH := device/xiaomi/redwood-kernel-7.3
 
 BOARD_VENDOR := xiaomi
 
@@ -125,9 +125,6 @@ BOARD_KERNEL_CMDLINE += iommu.strict=1
 # 7c4000.sdhci, the FM radio). Otherwise the interconnects keep their
 # boot-time votes and the SoC never reaches AOSS, CX or DDR sleep.
 BOARD_KERNEL_CMDLINE += deferred_probe_timeout=30 fw_devlink.sync_state=timeout
-# 6.18 checks netlink messages against allowxperm rules the 6.12-era vendor
-# policy doesn't have; fall back to nlmsg_read/nlmsg_write for those
-BOARD_KERNEL_CMDLINE += redwood.nlmsg_legacy
 
 # Kernel Pre-compiled
 TARGET_NO_KERNEL_OVERRIDE := true

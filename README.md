@@ -7,11 +7,11 @@ The Xiaomi Poco X5 Pro 5G/Redmi Note 12 Pro Speed (codenamed _"redwood"_) is a m
 
 It was released in February 2023.
 
-## PixelOS (seventeen-qpr2) with the 6.18 kernel
+## PixelOS (seventeen-qpr2) with the 7.3 kernel
 
 This branch builds PixelOS 17.2, on Android 17 QPR2 (`custom_redwood`) and LineageOS
-(`lineage_redwood`) on the 6.18 kernel prebuilt
-([device_xiaomi_redwood-kernel-6.18](https://github.com/Suvkernel/device_xiaomi_redwood-kernel-6.18)),
+(`lineage_redwood`) on the 7.3 kernel prebuilt
+([device_xiaomi_redwood-kernel-7.3](https://github.com/Suvkernel/device_xiaomi_redwood-kernel-7.3)),
 with the vendor blobs from
 [android_vendor_xiaomi_redwood_pixelos](https://github.com/suvojeet-sengupta/android_vendor_xiaomi_redwood_pixelos),
 Dolby from [hardware_dolby](https://github.com/suvojeet-sengupta/hardware_dolby)
@@ -28,8 +28,9 @@ git clone -b seventeen-qpr2-setup https://github.com/Suvkernel/device_xiaomi_red
 ~/redwood-pixelos-setup/build.sh -i
 ```
 
-KernelSU, KernelSU Next and KowSU patch the boot image with their
-android17-6.18 module (KMI android17-6.18, chosen by hand).
+Root is built into the kernel: the prebuilt's `main` branch has it, its
+`noroot` branch doesn't. Don't patch the boot image with a KernelSU LKM: no
+KernelSU module is built for 7.3.
 
 ### Updates
 
