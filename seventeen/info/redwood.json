@@ -6,11 +6,11 @@
   "links": [
     {
       "title": "Suvkernel releases",
-      "url": "https://github.com/Suvkernel/redwood-6.18-kernel/releases"
+      "url": "https://github.com/xiaomi-sm7325-devs/redwood-6.18-kernel/releases"
     },
     {
       "title": "Device tree source",
-      "url": "https://github.com/Suvkernel/device_xiaomi_redwood"
+      "url": "https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood"
     }
   ]
 }
