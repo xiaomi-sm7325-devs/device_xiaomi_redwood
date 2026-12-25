@@ -36,7 +36,9 @@ for path in $(grep -oE 'path="[^"]+"' "$LOCAL" | cut -d'"' -f2); do
     name=$(rom_name "$path")
     [ -n "$name" ] || continue
     if [[ " $OURS " == *" $path "* ]]; then
-        sed -i "s|^</manifest>|  <remove-project name=\"$name\" />\n</manifest>|" "$LOCAL"
+        # Before our projects and by path: repo reads the file in order, and
+        # the ROM keeps the same repo at other platforms' paths
+        sed -i "0,/^ *<remote /s||  <remove-project name=\"$name\" path=\"$path\" />\n&|" "$LOCAL"
         echo "    $path: replacing the ROM's $name with ours"
     else
         sed -i "\|path=\"$path\"|d" "$LOCAL"
