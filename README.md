@@ -14,7 +14,7 @@ This branch builds PixelOS 17.2, on Android 17 QPR2 (`custom_redwood`) and Linea
 ([device_xiaomi_redwood-kernel-7.3](https://github.com/Suvkernel/device_xiaomi_redwood-kernel-7.3)),
 with the vendor blobs from
 [android_vendor_xiaomi_redwood_pixelos](https://github.com/suvojeet-sengupta/android_vendor_xiaomi_redwood_pixelos),
-Dolby from [hardware_dolby](https://github.com/suvojeet-sengupta/hardware_dolby)
+Dolby from [hardware_dolby](https://github.com/Suvkernel/hardware_dolby)
 and the MIUI camera from
 [redwood_miuicamera](https://github.com/genie1997/redwood_miuicamera).
 

@@ -3510,4 +3510,101 @@
     </path>
     <path name="call-proxy-in">
     </path>
+    <!-- Spatializer output (USECASE_AUDIO_PLAYBACK_SPATIALIZER): the deep buffer
+         routes on MultiMedia3, which nothing else uses on yupik -->
+    <path name="spatializer-playback speaker">
+        <ctl name="PRI_TDM_RX_0 Audio Mixer MultiMedia3" value="1" />
+    </path>
+    <path name="spatializer-playback handset">
+        <ctl name="PRI_TDM_RX_0 Audio Mixer MultiMedia3" value="1" />
+    </path>
+    <path name="spatializer-playback">
+        <ctl name="PRI_TDM_RX_0 Audio Mixer MultiMedia3" value="1" />
+    </path>
+    <path name="spatializer-playback speaker-protected">
+        <path name="spatializer-playback" />
+    </path>
+    <path name="spatializer-playback speaker-safe">
+        <path name="spatializer-playback speaker" />
+    </path>
+    <path name="spatializer-playback display-port">
+        <ctl name="DISPLAY_PORT Mixer MultiMedia3" value="1" />
+    </path>
+    <path name="spatializer-playback display-port1">
+        <ctl name="DISPLAY_PORT1 Mixer MultiMedia3" value="1" />
+    </path>
+    <path name="spatializer-playback speaker-and-display-port">
+        <path name="spatializer-playback display-port" />
+        <path name="spatializer-playback" />
+    </path>
+    <path name="spatializer-playback speaker-and-display-port1">
+        <path name="spatializer-playback display-port1" />
+        <path name="spatializer-playback" />
+    </path>
+    <path name="spatializer-playback bt-sco">
+        <ctl name="SLIMBUS_7_RX Audio Mixer MultiMedia3" value="1" />
+    </path>
+    <path name="spatializer-playback bt-sco-wb">
+        <path name="spatializer-playback bt-sco" />
+    </path>
+    <path name="spatializer-playback bt-sco-swb">
+        <path name="spatializer-playback bt-sco" />
+    </path>
+    <path name="spatializer-playback afe-proxy">
+        <ctl name="AFE_PCM_RX Audio Mixer MultiMedia3" value="1" />
+    </path>
+    <path name="spatializer-playback usb-headphones">
+        <ctl name="USB_AUDIO_RX Audio Mixer MultiMedia3" value="1" />
+    </path>
+    <path name="spatializer-playback usb-headset">
+        <ctl name="USB_AUDIO_RX Audio Mixer MultiMedia3" value="1" />
+    </path>
+    <path name="spatializer-playback speaker-and-usb-headphones">
+        <path name="spatializer-playback usb-headphones" />
+        <path name="spatializer-playback" />
+    </path>
+    <path name="spatializer-playback speaker-safe-and-usb-headphones">
+        <path name="spatializer-playback speaker-and-usb-headphones" />
+    </path>
+    <path name="spatializer-playback headphones">
+        <ctl name="RX_CDC_DMA_RX_0 Audio Mixer MultiMedia3" value="1" />
+    </path>
+    <path name="spatializer-playback headset">
+        <path name="spatializer-playback headphones" />
+    </path>
+    <path name="spatializer-playback speaker-and-headphones">
+        <path name="spatializer-playback headphones" />
+        <path name="spatializer-playback" />
+    </path>
+    <path name="spatializer-playback speaker-safe-and-headphones">
+        <path name="spatializer-playback speaker-and-headphones" />
+    </path>
+    <path name="spatializer-playback speaker-and-bt-sco">
+        <path name="spatializer-playback bt-sco" />
+        <path name="spatializer-playback" />
+    </path>
+    <path name="spatializer-playback speaker-safe-and-bt-sco">
+        <path name="spatializer-playback speaker-and-bt-sco" />
+    </path>
+    <path name="spatializer-playback speaker-and-bt-sco-wb">
+        <path name="spatializer-playback bt-sco-wb" />
+        <path name="spatializer-playback" />
+    </path>
+    <path name="spatializer-playback speaker-safe-and-bt-sco-wb">
+        <path name="spatializer-playback speaker-and-bt-sco-wb" />
+    </path>
+    <path name="spatializer-playback speaker-and-bt-sco-swb">
+        <path name="spatializer-playback bt-sco-swb" />
+        <path name="spatializer-playback" />
+    </path>
+    <path name="spatializer-playback bt-a2dp">
+        <ctl name="SLIMBUS_7_RX Audio Mixer MultiMedia3" value="1" />
+    </path>
+    <path name="spatializer-playback speaker-and-bt-a2dp">
+        <path name="spatializer-playback bt-a2dp" />
+        <path name="spatializer-playback" />
+    </path>
+    <path name="spatializer-playback speaker-safe-and-bt-a2dp">
+        <path name="spatializer-playback speaker-and-bt-a2dp" />
+    </path>
 </mixer>
