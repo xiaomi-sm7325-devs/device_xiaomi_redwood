@@ -1,12 +1,12 @@
-# redwood PixelOS setup (6.18 kernel)
+# redwood PixelOS setup (7.3 kernel)
 
 Scripts to build PixelOS 17.2 (`seventeen-qpr2`, Android 17 QPR2) for the POCO X5 Pro 5G (redwood)
-with the 6.18 kernel prebuilt.
+with the 7.3 kernel prebuilt.
 
 | Path | Repo |
 | --- | --- |
 | device/xiaomi/redwood | [Suvkernel/device_xiaomi_redwood](https://github.com/Suvkernel/device_xiaomi_redwood) `seventeen-qpr2` |
-| device/xiaomi/redwood-kernel-6.18 | [Suvkernel/device_xiaomi_redwood-kernel-6.18](https://github.com/Suvkernel/device_xiaomi_redwood-kernel-6.18) `main` |
+| device/xiaomi/redwood-kernel-7.3 | [Suvkernel/device_xiaomi_redwood-kernel-7.3](https://github.com/Suvkernel/device_xiaomi_redwood-kernel-7.3) `main` |
 | vendor/xiaomi/redwood | [suvojeet-sengupta/vendor_xiaomi_redwood_pixelos](https://github.com/suvojeet-sengupta/vendor_xiaomi_redwood_pixelos) `seventeen-qpr2` |
 | vendor/xiaomi/redwood-miuicamera | [suvojeet-sengupta/redwood_miuicamera](https://github.com/suvojeet-sengupta/redwood_miuicamera) `seventeen-qpr2` |
 | hardware/dolby | [suvojeet-sengupta/hardware_dolby](https://github.com/suvojeet-sengupta/hardware_dolby) `moto/dolby-dolbyvision` |
@@ -52,6 +52,7 @@ and `images/` with boot, vendor_boot and dtbo.
 
 ## Root
 
-KernelSU, KernelSU Next and KowSU patch the boot image with their
-android17-6.18 module. Pick the KMI `android17-6.18` by hand: the kernel
-release (`6.18.67-Suvkernel`) doesn't name it.
+The kernel prebuilt's `main` branch has root built in. Install the root
+manager the kernel's release notes name; don't patch the boot image with a
+KernelSU LKM, since none is built for 7.3. For a build without root, set
+`revision="noroot"` on `device/xiaomi/redwood-kernel-7.3` in `redwood.xml`.

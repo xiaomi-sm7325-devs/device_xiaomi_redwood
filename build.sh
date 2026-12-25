@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Build PixelOS for redwood with the 6.18 kernel.
+# Build PixelOS for redwood with the 7.3 kernel.
 #
 # Run it from the root of the PixelOS tree, after setup.sh:
 #   ~/redwood-pixelos-setup/build.sh [-i] [userdebug|user|eng]
@@ -32,9 +32,9 @@ for arg in "$@"; do
 done
 
 [ -f build/envsetup.sh ] || die "run this from the root of the ROM tree"
-grep -q "redwood-kernel-6.18" device/xiaomi/redwood/BoardConfig.mk ||
-    die "device/xiaomi/redwood isn't the 6.18 device tree, run setup.sh first"
-[ -f device/xiaomi/redwood-kernel-6.18/Image ] || die "no 6.18 kernel prebuilt, run setup.sh first"
+grep -q "redwood-kernel-7.3" device/xiaomi/redwood/BoardConfig.mk ||
+    die "device/xiaomi/redwood isn't the 7.3 device tree, run setup.sh first"
+[ -f device/xiaomi/redwood-kernel-7.3/Image ] || die "no 7.3 kernel prebuilt, run setup.sh first"
 
 keys=vendor/lineage-priv/keys
 # SELinux keys.conf needs testkey.x509.pem as well
@@ -94,7 +94,7 @@ sha256sum "$name.zip" > "$name.zip.sha256"
 sha256sum "$name-fastboot.zip" > "$name-fastboot.zip.sha256"
 
 echo
-echo "Kernel:   $(sed -n 's/^release=//p' device/xiaomi/redwood-kernel-6.18/build-info.txt)"
+echo "Kernel:   $(sed -n 's/^release=//p' device/xiaomi/redwood-kernel-7.3/build-info.txt)"
 echo "Keys:     $keys"
 echo "ROM:      $(pwd)/$name.zip"
 echo "Fastboot: $(pwd)/$name-fastboot.zip"

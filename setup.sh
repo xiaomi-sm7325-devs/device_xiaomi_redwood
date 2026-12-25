@@ -1,12 +1,12 @@
 #!/bin/bash
 #
-# Set up redwood with the 6.18 kernel in an Android 17 ROM tree.
+# Set up redwood with the 7.3 kernel in an Android 17 ROM tree.
 #
 # Run it from the root of a synced ROM tree:
 #   ~/redwood-pixelos-setup/setup.sh
 #
 # It adds the redwood local manifest, syncs the redwood repos and checks that
-# the device tree, the 6.18 kernel prebuilt, the vendor blobs, Dolby and the
+# the device tree, the 7.3 kernel prebuilt, the vendor blobs, Dolby and the
 # MIUI camera are in place. A path the ROM's own manifest already has is left
 # to the ROM, except hardware/dolby: that one is always ours. The release keys
 # aren't touched: put them in vendor/lineage-priv/keys yourself.
@@ -47,16 +47,16 @@ paths=$(grep -oE 'path="[^"]+"' "$LOCAL" | cut -d'"' -f2)
 # shellcheck disable=SC2086
 repo sync -c --no-tags --force-sync -j"$(nproc --all)" $paths
 
-grep -q "redwood-kernel-6.18" device/xiaomi/redwood/BoardConfig.mk ||
-    die "device/xiaomi/redwood isn't the 6.18 device tree; check $LOCAL"
-[ -f device/xiaomi/redwood-kernel-6.18/Image ] ||
-    die "no 6.18 kernel in device/xiaomi/redwood-kernel-6.18"
+grep -q "redwood-kernel-7.3" device/xiaomi/redwood/BoardConfig.mk ||
+    die "device/xiaomi/redwood isn't the 7.3 device tree; check $LOCAL"
+[ -f device/xiaomi/redwood-kernel-7.3/Image ] ||
+    die "no 7.3 kernel in device/xiaomi/redwood-kernel-7.3"
 [ -f vendor/xiaomi/redwood/redwood-vendor.mk ] || die "no vendor blobs in vendor/xiaomi/redwood"
 [ -f hardware/dolby/dolby.mk ] || die "no Dolby in hardware/dolby"
 [ -f hardware/redwood-compat/Android.bp ] || die "no redwood compat shims in hardware/redwood-compat"
 [ -f vendor/xiaomi/redwood-miuicamera/device.mk ] ||
     echo "    note: no MIUI camera in vendor/xiaomi/redwood-miuicamera, building without it"
 
-echo "    kernel $(sed -n 's/^release=//p' device/xiaomi/redwood-kernel-6.18/build-info.txt)"
+echo "    kernel $(sed -n 's/^release=//p' device/xiaomi/redwood-kernel-7.3/build-info.txt)"
 echo
 echo "Now build with: $HERE/build.sh"
