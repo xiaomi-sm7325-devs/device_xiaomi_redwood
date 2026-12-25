@@ -13,6 +13,8 @@
   <project path="hardware/dolby" name="xiaomi-sm7325-devs/hardware_dolby" remote="redwood-github" revision="moto/dolby-dolbyvision" clone-depth="1" />
   <!-- The Qualcomm audio HAL with the spatializer usecase, built in place of the stock blob -->
   <project path="hardware/qcom-caf/sm8350/audio" name="xiaomi-sm7325-devs/android_hardware_qcom_audio" remote="redwood-github" revision="seventeen-qpr2-caf-sm8350" />
+  <!-- The sm8450 display composer and SDM on the sm8350 gralloc, for the taro display blobs -->
+  <project path="hardware/qcom-caf/sm8350/display" name="xiaomi-sm7325-devs/android_hardware_qcom_display" remote="redwood-github" revision="seventeen-qpr2-caf-sm8450" />
   <!-- PixelOS source patches, applied by its vendorsetup.sh at envsetup -->
   <project path="device/xiaomi/redwood-patches" name="xiaomi-sm7325-devs/device_xiaomi_redwood-patches" remote="redwood-github" revision="pixelos-qpr2" />
   <!-- root-namespace shims hardware/dolby expects (libcodec2_hidl_shim) -->

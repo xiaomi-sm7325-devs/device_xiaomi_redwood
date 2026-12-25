@@ -8,7 +8,7 @@
 # It adds the redwood local manifest, syncs the redwood repos and checks that
 # the device tree, the 7.3 kernel prebuilt, the vendor blobs, Dolby and the
 # MIUI camera are in place. A path the ROM's own manifest already has is left
-# to the ROM, except Dolby and the sm8350 audio HAL: those are always ours. The
+# to the ROM, except Dolby and the sm8350 audio and display HALs: those are always ours. The
 # release keys aren't touched: put them in vendor/lineage-priv/keys yourself.
 
 set -euo pipefail
@@ -16,7 +16,7 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 LOCAL=.repo/local_manifests/redwood.xml
 # Paths that replace the ROM's project instead of giving way to it
-OURS="hardware/dolby hardware/qcom-caf/sm8350/audio"
+OURS="hardware/dolby hardware/qcom-caf/sm8350/audio hardware/qcom-caf/sm8350/display"
 
 die() { echo "setup: $*" >&2; exit 1; }
 
@@ -57,6 +57,9 @@ grep -q "redwood-kernel-7.3" device/xiaomi/redwood/BoardConfig.mk ||
 [ -f hardware/dolby/dolby.mk ] || die "no Dolby in hardware/dolby"
 grep -q USECASE_AUDIO_PLAYBACK_SPATIALIZER hardware/qcom-caf/sm8350/audio/hal/audio_hw.h ||
     die "hardware/qcom-caf/sm8350/audio isn't the redwood audio HAL; check $LOCAL"
+grep -q "vendor.qti.hardware.display.composer</name>" hardware/qcom-caf/sm8350/display/composer/vendor.qti.hardware.display.composer-service.xml &&
+    grep -q "<version>3.1</version>" hardware/qcom-caf/sm8350/display/composer/vendor.qti.hardware.display.composer-service.xml ||
+    die "hardware/qcom-caf/sm8350/display isn't the redwood display HAL; check $LOCAL"
 [ -f hardware/redwood-compat/Android.bp ] || die "no redwood compat shims in hardware/redwood-compat"
 [ -f vendor/xiaomi/redwood-miuicamera/device.mk ] ||
     echo "    note: no MIUI camera in vendor/xiaomi/redwood-miuicamera, building without it"
