@@ -1,7 +1,7 @@
 [
   {
     "remote": "github-non-los",
-    "repository": "Suvkernel/device_xiaomi_redwood-kernel-6.18",
+    "repository": "xiaomi-sm7325-devs/device_xiaomi_redwood-kernel-6.18",
     "target_path": "device/xiaomi/redwood-kernel-6.18",
     "branch": "main"
   },
