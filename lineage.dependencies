@@ -9,7 +9,7 @@
   },
   {
     "remote": "github",
-    "repository": "Suvkernel/device_xiaomi_redwood-kernel-7.3",
+    "repository": "xiaomi-sm7325-devs/device_xiaomi_redwood-kernel-7.3",
     "target_path": "device/xiaomi/redwood-kernel-7.3",
     "branch": "main"
   }

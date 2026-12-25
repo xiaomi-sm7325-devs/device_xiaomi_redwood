@@ -11,10 +11,10 @@ It was released in February 2023.
 
 This branch builds PixelOS 17.2, on Android 17 QPR2 (`custom_redwood`) and LineageOS
 (`lineage_redwood`) on the 7.3 kernel prebuilt
-([device_xiaomi_redwood-kernel-7.3](https://github.com/Suvkernel/device_xiaomi_redwood-kernel-7.3)),
+([device_xiaomi_redwood-kernel-7.3](https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood-kernel-7.3)),
 with the vendor blobs from
 [android_vendor_xiaomi_redwood_pixelos](https://github.com/suvojeet-sengupta/android_vendor_xiaomi_redwood_pixelos),
-Dolby from [hardware_dolby](https://github.com/Suvkernel/hardware_dolby)
+Dolby from [hardware_dolby](https://github.com/xiaomi-sm7325-devs/hardware_dolby)
 and the MIUI camera from
 [redwood_miuicamera](https://github.com/genie1997/redwood_miuicamera).
 
@@ -23,7 +23,7 @@ The `seventeen-qpr2-setup` branch has the local manifest and the scripts:
 ```bash
 repo init -u https://github.com/PixelOS-AOSP/android_manifest.git -b seventeen-qpr2 --git-lfs
 repo sync -c -j8 --force-sync --no-tags
-git clone -b seventeen-qpr2-setup https://github.com/Suvkernel/device_xiaomi_redwood ~/redwood-pixelos-setup
+git clone -b seventeen-qpr2-setup https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood ~/redwood-pixelos-setup
 ~/redwood-pixelos-setup/setup.sh
 ~/redwood-pixelos-setup/build.sh -i
 ```
@@ -35,7 +35,7 @@ KernelSU module is built for 7.3.
 ### Updates
 
 The Updater reads its feed, changelog and maintainer info from the
-[`ota`](https://github.com/Suvkernel/device_xiaomi_redwood/tree/ota) branch,
+[`ota`](https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood/tree/ota) branch,
 so a push there is a release; its README says how to make the entries.
 
 ### Device settings
