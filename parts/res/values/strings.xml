@@ -97,4 +97,46 @@ Needs a kernel with KCAL, such as Suvkernel 4.8 or newer.</string>
     <string name="nr_sa_footer">Turning on 5G SA also turns on calls over 5G (VoNR) for that SIM. On Airtel it also writes the IMS settings VoNR needs, which take effect after a restart. The setting is applied again at every boot.</string>
     <string name="nr_sa_restart">Restart the phone to finish turning on calls over 5G</string>
 
+    <!-- Swipe fingerprint -->
+    <string name="swipe_fingerprint_title">Swipe fingerprint</string>
+    <string name="swipe_fingerprint_summary">Open notifications or run actions with swipes on the fingerprint sensor</string>
+    <string name="swipe_fingerprint_switch_title">Swipe fingerprint for notifications</string>
+    <string name="swipe_fingerprint_switch_summary">Swipe on the fingerprint sensor to open notifications or run the actions below.</string>
+    <string name="swipe_fingerprint_actions_title">Swipe actions</string>
+    <string name="swipe_fingerprint_down_title">Swipe down</string>
+    <string name="swipe_fingerprint_up_title">Swipe up</string>
+    <string name="swipe_fingerprint_left_title">Swipe left</string>
+    <string name="swipe_fingerprint_right_title">Swipe right</string>
+    <string name="swipe_fingerprint_action_notifications">Notifications</string>
+    <string name="swipe_fingerprint_action_scroll">Scroll</string>
+    <string name="swipe_fingerprint_action_back">Back</string>
+    <string name="swipe_fingerprint_action_home">Home</string>
+    <string name="swipe_fingerprint_action_recent_apps">Recent apps</string>
+    <string name="swipe_fingerprint_action_screenshot">Screenshot</string>
+    <string name="swipe_fingerprint_action_flashlight">Flashlight</string>
+    <string name="swipe_fingerprint_action_play_pause">Play or pause</string>
+    <string name="swipe_fingerprint_action_nothing">Nothing</string>
+    <!-- In the order of the action values in SwipeActions -->
+    <string-array name="swipe_fingerprint_action_entries" translatable="false">
+        <item>@string/swipe_fingerprint_action_notifications</item>
+        <item>@string/swipe_fingerprint_action_scroll</item>
+        <item>@string/swipe_fingerprint_action_back</item>
+        <item>@string/swipe_fingerprint_action_home</item>
+        <item>@string/swipe_fingerprint_action_recent_apps</item>
+        <item>@string/swipe_fingerprint_action_screenshot</item>
+        <item>@string/swipe_fingerprint_action_flashlight</item>
+        <item>@string/swipe_fingerprint_action_play_pause</item>
+        <item>@string/swipe_fingerprint_action_nothing</item>
+    </string-array>
+    <string-array name="swipe_fingerprint_action_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+    </string-array>
 </resources>

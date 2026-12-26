@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <SwitchPreference
+        android:key="swipe_fingerprint"
+        android:persistent="false"
+        android:title="@string/swipe_fingerprint_switch_title"
+        android:summary="@string/swipe_fingerprint_switch_summary" />
+
+    <PreferenceCategory
+        android:key="swipe_fingerprint_actions"
+        android:title="@string/swipe_fingerprint_actions_title">
+
+        <ListPreference
+            android:key="swipe_fingerprint_down"
+            android:persistent="false"
+            android:dependency="swipe_fingerprint"
+            android:title="@string/swipe_fingerprint_down_title"
+            android:dialogTitle="@string/swipe_fingerprint_down_title"
+            android:entries="@array/swipe_fingerprint_action_entries"
+            android:entryValues="@array/swipe_fingerprint_action_values"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            android:key="swipe_fingerprint_up"
+            android:persistent="false"
+            android:dependency="swipe_fingerprint"
+            android:title="@string/swipe_fingerprint_up_title"
+            android:dialogTitle="@string/swipe_fingerprint_up_title"
+            android:entries="@array/swipe_fingerprint_action_entries"
+            android:entryValues="@array/swipe_fingerprint_action_values"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            android:key="swipe_fingerprint_left"
+            android:persistent="false"
+            android:dependency="swipe_fingerprint"
+            android:title="@string/swipe_fingerprint_left_title"
+            android:dialogTitle="@string/swipe_fingerprint_left_title"
+            android:entries="@array/swipe_fingerprint_action_entries"
+            android:entryValues="@array/swipe_fingerprint_action_values"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            android:key="swipe_fingerprint_right"
+            android:persistent="false"
+            android:dependency="swipe_fingerprint"
+            android:title="@string/swipe_fingerprint_right_title"
+            android:dialogTitle="@string/swipe_fingerprint_right_title"
+            android:entries="@array/swipe_fingerprint_action_entries"
+            android:entryValues="@array/swipe_fingerprint_action_values"
+            app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

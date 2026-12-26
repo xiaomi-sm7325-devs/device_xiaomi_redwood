@@ -1,3 +1,9 @@
 -keep class org.lineageos.settings.* {
   *;
 }
+
+# The system server loads the swipe fingerprint key handler by name
+-keep class org.redwood.parts.swipe.SwipeKeyHandler {
+  public <init>(android.content.Context);
+  public android.view.KeyEvent handleKeyEvent(android.view.KeyEvent);
+}

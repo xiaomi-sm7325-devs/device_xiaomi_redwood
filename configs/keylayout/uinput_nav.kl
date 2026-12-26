@@ -1,0 +1,9 @@
+# Swipes on the fingerprint sensor. The Goodix HAL reports them on its
+# uinput_nav device while it is in navigation mode; the system turns them into
+# the swipe fingerprint actions. The other keys it declares (taps on the
+# sensor) are left out so they do nothing.
+
+key 103   SYSTEM_NAVIGATION_UP
+key 108   SYSTEM_NAVIGATION_DOWN
+key 105   SYSTEM_NAVIGATION_LEFT
+key 106   SYSTEM_NAVIGATION_RIGHT
