@@ -14,7 +14,7 @@ with the 7.3 kernel prebuilt.
 | hardware/qcom-caf/sm8350/display | [xiaomi-sm7325-devs/android_hardware_qcom_display](https://github.com/xiaomi-sm7325-devs/android_hardware_qcom_display) `seventeen-qpr2-caf-sm8450` |
 | device/xiaomi/redwood-patches | [xiaomi-sm7325-devs/device_xiaomi_redwood-patches](https://github.com/xiaomi-sm7325-devs/device_xiaomi_redwood-patches) `pixelos-qpr2` |
 | hardware/redwood-compat | [suvojeet-sengupta/android_hardware_redwood_compat](https://github.com/suvojeet-sengupta/android_hardware_redwood_compat) `seventeen` |
-| hardware/xiaomi | [LineageOS/android_hardware_xiaomi](https://github.com/LineageOS/android_hardware_xiaomi) `lineage-24.0` |
+| hardware/xiaomi | [xiaomi-sm7325-devs/android_hardware_xiaomi](https://github.com/xiaomi-sm7325-devs/android_hardware_xiaomi) `seventeen-qpr2` |
 
 ## Build
 
