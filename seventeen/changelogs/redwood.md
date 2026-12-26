@@ -1,32 +1,35 @@
 # PixelOS 17 QPR2 for redwood (POCO X5 Pro 5G)
 
-Changes since 20261213-2100
+Changes since 20261219-1043
 
-## Android 17 QPR2
-- Rebased on PixelOS Android 17 QPR2 (android-17.0.0_r2), security patch
-  December 2026.
-- App Lock is now Android's own built-in App Lock. The earlier App Lock
-  patch is gone, so set up your locked apps again in Settings.
-- MIUI Camera works on QPR2: it no longer crashes when it opens.
-- Screen cast (WFD) and IMS video calls kept working on QPR2.
-- Vendor blobs match the HyperOS OS2.0.17.0 dump: stock WfdService, and
-  libmisoundfx removed.
+## Kernel (Suvkernel 5.0 #97, Linux 7.3.6)
+- New kernel: Linux 7.3.6 (android18-7.3).
+- KowSU root built into the kernel, no SUSFS.
 
-## Kernel (Suvkernel 4.8 #132 -> 4.9.1 #141, Linux 6.18.68)
-- Linux 6.18.68 LTS.
-- The boot logo no longer goes black for a moment early in boot.
-- Bluetooth can suspend again after a transmit error, instead of staying
-  awake and draining the battery.
-- Camera: no more black lines in the preview of a video call from the
-  second camera session after boot, and camera work no longer starts
-  6-15 ms late.
-- Touch works on replacement panels that do not strap the panel ID pins.
-- Thermal follows the real screen on and off.
-- Mobile data no longer floods the kernel log.
-- Root: the KernelSU manager picks the kg5 module by itself.
+## Display
+- New display stack: sm8450 composer and SDM with taro colour blobs. The
+  sm8350 gralloc stays, so camera and video codecs stay stable.
+- Night light fixed on the 36_02_0a panel and added for the 42_0d_0b panel.
+- 4K YouTube no longer freezes for seconds at a time.
+
+## Audio
+- Qualcomm audio HAL built from source, with a spatializer output.
+- Dolby DAP runs on the ADSP.
+- Bluetooth music fixed: the audio extension libraries are built from
+  source to match the HAL, so A2DP offload sets up the DSP encoder again.
+
+## Parts
+- Swipe fingerprint actions (notifications, Quick Settings and more).
+- Force fast charging takes effect as soon as it is switched on.
+
+## System
+- USB webcam mode.
+- Swappiness raised to 160, higher Wi-Fi TCP buffer limits.
+- Goodix touch sysfs nodes fixed.
+
+## Known issues
+- The Dolby app's on/off switch makes no audible difference.
 
 ## Notes
 - This update is about 3 GB. Download it on Wi-Fi.
-- If the download does not start, set Private DNS (Settings > Network &
-  internet) to dns.google and check again, or flash the zip from
-  recovery.
+- If the download does not start, flash the zip from recovery.
