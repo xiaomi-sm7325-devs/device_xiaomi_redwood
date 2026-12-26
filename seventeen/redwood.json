@@ -1,15 +1,15 @@
 [
   {
-    "datetime": 1798253555,
+    "datetime": 1798294046,
     "files": [
       {
-        "filename": "PixelOS_redwood-17.2-20261226-0252.zip",
+        "filename": "PixelOS_redwood-17.2-20261226-1407.zip",
         "os_patch_level": "2026-12-05",
         "os_sdk_level": 37,
-        "sha256": "cda32e1b7fb9d8a8f67e48c9f9cb7b9c383b871606a2b85705ae7dd738c73872",
-        "size": 3045666229,
-        "url": "https://roms.linxhost.ru/d/111",
-        "ota_property_files": "payload_metadata.bin:4527:52429,payload.bin:4527:3045657202,payload_properties.txt:3045661787:155,apex_info.pb:2154:1451,care_map.pb:3652:828,metadata:69:686,metadata.pb:823:1283                        "
+        "sha256": "607f3b04ed49d2849a0ff77f4571b500448c393f3896215c3e90315e364b2527",
+        "size": 3045675924,
+        "url": "https://roms.linxhost.ru/d/112",
+        "ota_property_files": "payload_metadata.bin:4527:52429,payload.bin:4527:3045666897,payload_properties.txt:3045671482:155,apex_info.pb:2154:1451,care_map.pb:3652:828,metadata:69:686,metadata.pb:823:1283                        "
       }
     ],
     "type": "ci",

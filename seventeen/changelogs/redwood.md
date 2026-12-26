@@ -1,5 +1,15 @@
 # PixelOS 17 QPR2 for redwood (POCO X5 Pro 5G)
 
+# 20261226-1407
+
+Changes since 20261226-0252
+
+- Screen recording works again. On 20261226-0252 it stopped right away and
+  saved nothing, because the hardware video encoder got buffers that were
+  too small.
+
+# 20261226-0252
+
 Changes since 20261219-1043
 
 ## Kernel (Suvkernel 5.0 #97, Linux 7.3.6)
