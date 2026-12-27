@@ -1,5 +1,13 @@
 # PixelOS 17 QPR2 for redwood (POCO X5 Pro 5G)
 
+# 20261226-2329
+
+Changes since 20261226-1407
+
+- Kernel updated to Linux 7.3.11 (Suvkernel 5.0 #99, KowSU built in).
+- Fingerprint: fixed a bug that could make screen-off unlock stop
+  responding at times.
+
 # 20261226-1407
 
 Changes since 20261226-0252
