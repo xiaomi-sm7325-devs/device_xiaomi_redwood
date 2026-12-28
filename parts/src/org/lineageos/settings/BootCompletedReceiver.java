@@ -32,6 +32,7 @@ import org.lineageos.settings.nrsa.NrSaUtils;
 import org.lineageos.settings.utils.FileUtils;
 import org.lineageos.settings.thermal.ThermalUtils;
 import org.lineageos.settings.refreshrate.RefreshUtils;
+import org.lineageos.settings.dirac.MiSoundController;
 
 public class BootCompletedReceiver extends BroadcastReceiver {
     private static final boolean DEBUG = false;
@@ -61,6 +62,7 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         RefreshUtils.initialize(context);
         ThermalUtils.startService(context);
         NrSaUtils.restore(context);
+        MiSoundController.restoreAsync(context);
 
         // Override HDR types to enable Dolby Vision
         final DisplayManager dm = context.getSystemService(DisplayManager.class);
