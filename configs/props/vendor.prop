@@ -306,6 +306,9 @@ vendor.sys.video.disable.ubwc=1
 # ZRAM
 mmd.zram.enabled=true
 mmd.zram.size=75%
+mmd.zram.recompression.enabled=true
+mmd.zram.writeback.enabled=true
+mmd.zram.writeback.max_bytes_per_day=4294967296
 
 # Zygote
 zygote.critical_window.minute=10
