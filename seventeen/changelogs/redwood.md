@@ -1,5 +1,30 @@
 # PixelOS 17 QPR2 for redwood (POCO X5 Pro 5G)
 
+# 20270101-1640
+
+Changes since 20261226-2329
+
+## Audio
+- Mi Sound is back in Parts, and its effects reach the speaker.
+- Dolby turns off while Mi Sound is on, and comes back after.
+- Fixed videos with added music playing without sound, for example in
+  WhatsApp status.
+
+## Kernel (Suvkernel 5.1 #111, Linux 7.3.11)
+- Apps keep root access after a reboot.
+- Suspend and memory changes from Linux 7.5.
+- Camera: no more black lines in the preview of a second video call.
+- Fixes in the charging, touch, fingerprint and USB drivers.
+
+## System
+- The CPU is slowed down for heat from 40 C.
+- zram uses lz4, with zstd recompression.
+
+## Notes
+- This update is about 3 GB. Download it on Wi-Fi.
+- If the download does not start, get the zip from
+  https://sourceforge.net/projects/builds-by-suvojeet/files/PixelOS/20270101-1640/
+
 # 20261226-2329
 
 Changes since 20261226-1407
