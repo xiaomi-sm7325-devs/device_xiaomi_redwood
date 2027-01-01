@@ -109,8 +109,11 @@
         <usecase name="USECASE_AUDIO_RECORD_COMPRESS2" type="in" id="37" />
         <usecase name="USECASE_AUDIO_PLAYBACK_WITH_HAPTICS" type="out" id="40" />
         <usecase name="USECASE_AUDIO_PLAYBACK_HAPTICS" type="out" id="41" />
-        <!-- Spatializer output: MultiMedia3 (pcm 4), unused on yupik -->
-        <usecase name="USECASE_AUDIO_PLAYBACK_SPATIALIZER" type="out" id="4" />
+        <!-- Spatializer output: MultiMedia31 (pcm 40). Only the haptics usecase
+             shares it, and no output in the audio policy uses that. It must not
+             be an ultra low latency pcm like MultiMedia3: the kernel opens those
+             without the DSP topology that Dolby DAP and Mi Sound run in. -->
+        <usecase name="USECASE_AUDIO_PLAYBACK_SPATIALIZER" type="out" id="40" />
         <usecase name="USECASE_INCALL_REC_UPLINK" type="in" id="23" />
         <usecase name="USECASE_INCALL_REC_DOWNLINK" type="in" id="23" />
         <usecase name="USECASE_INCALL_REC_UPLINK_AND_DOWNLINK" type="in" id="23" />
