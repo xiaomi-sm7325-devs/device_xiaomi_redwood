@@ -9,3 +9,6 @@
 *.te      text eol=lf
 *.md      text eol=lf
 *.json    text eol=lf
+
+# mi_thermald configs are encrypted
+configs/thermal/mi_thermald/*.conf binary
