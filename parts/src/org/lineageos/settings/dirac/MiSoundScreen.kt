@@ -230,6 +230,7 @@ fun MiSoundScreen() {
             enabled = canEnable,
             onCheckedChange = { requested -> apply { it.setEnabled(requested) } },
         )
+        InfoText(stringResource(R.string.misound_dolby_note))
         if (!ready || busy) {
             LinearProgressIndicator(Modifier.fillMaxWidth())
         }

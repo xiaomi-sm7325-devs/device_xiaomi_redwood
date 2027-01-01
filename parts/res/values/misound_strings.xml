@@ -86,6 +86,7 @@
     <string name="misound_effect_error">The effect did not confirm the requested change. Audio tuning is disabled.</string>
     <string name="misound_paused">Audio tuning is paused during calls.</string>
     <string name="misound_audio_mode_note">Mi Sound only controls media audio during normal audio mode. It does not change audio routing. Availability depends on the current audio HAL and connected device.</string>
+    <string name="misound_dolby_note">Dolby Atmos turns off while Mi Sound is on, and comes back when you turn Mi Sound off.</string>
     <string name="misound_route_unknown">Current route unavailable</string>
     <string name="misound_preset">Equaliser preset</string>
     <string name="misound_band">%1$s Hz</string>

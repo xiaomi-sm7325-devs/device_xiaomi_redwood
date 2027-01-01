@@ -14,6 +14,11 @@
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS" />
     <uses-permission android:name="android.permission.GET_TASKS" />
+    <uses-permission android:name="com.dolby.permission.DOLBY_UPDATE_BROADCAST" />
+
+    <queries>
+        <provider android:authorities="com.dolby.daxservice.dolbyprovider" />
+    </queries>
 
     <application
         android:label="@string/device_settings_app_name"

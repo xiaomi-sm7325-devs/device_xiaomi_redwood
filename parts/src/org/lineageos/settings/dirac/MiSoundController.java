@@ -7,11 +7,13 @@ package org.lineageos.settings.dirac;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.database.ContentObserver;
 import android.media.AudioAttributes;
 import android.media.AudioDeviceCallback;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.media.audiofx.AudioEffect;
+import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
@@ -50,6 +52,8 @@ public final class MiSoundController {
     private static final String WIDTH = "misound_surround_level";
     private static final String VOCAL = "misound_vocal_level";
     private static final String SOUND_ID = "misound_sound_id_profile";
+    /** Set while Dolby is off because of Mi Sound, so it's turned back on afterwards. */
+    private static final String RESTORE_DOLBY = "misound_restore_dolby";
 
     private static final float[][] SOUND_ID_CURVES = {
         {0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -69,6 +73,7 @@ public final class MiSoundController {
 
     private final SharedPreferences prefs;
     private final AudioManager audio;
+    private final DolbySwitch dolby;
     private DiracSound effect;
     private boolean listenersRegistered;
     private boolean failed;
@@ -85,9 +90,17 @@ public final class MiSoundController {
         }
     };
 
+    private final ContentObserver dolbyObserver =
+            new ContentObserver(new Handler(Looper.getMainLooper())) {
+        @Override public void onChange(boolean selfChange, Uri uri) {
+            WORKER.execute(MiSoundController.this::yieldToDolby);
+        }
+    };
+
     private MiSoundController(Context context) {
         prefs = PreferenceManager.getDefaultSharedPreferences(context);
         audio = context.getSystemService(AudioManager.class);
+        dolby = new DolbySwitch(context);
     }
 
     public static synchronized MiSoundController get(Context context) {
@@ -120,6 +133,37 @@ public final class MiSoundController {
     private void saveRequested(boolean enable) {
         prefs.edit().putBoolean(ENABLED, enable)
                 .putBoolean(LEGACY_ENABLED, enable).apply();
+    }
+
+    /** Both process the whole output mix, so only one of them may be on. */
+    private void turnDolbyOff() {
+        switch (dolby.state()) {
+            case ON:
+                // Save it first: if we die in between, Dolby still comes back.
+                prefs.edit().putBoolean(RESTORE_DOLBY, true).commit();
+                if (!dolby.set(false)) throw new IllegalStateException("Dolby did not turn off");
+                break;
+            case UNKNOWN:
+                Log.w(TAG, "Dolby state unknown, leaving it alone");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void restoreDolby() {
+        if (!prefs.getBoolean(RESTORE_DOLBY, false)) return;
+        // Keep the flag if it fails, so the next time Mi Sound goes off tries again.
+        if (dolby.set(true)) prefs.edit().remove(RESTORE_DOLBY).apply();
+        else Log.w(TAG, "Dolby did not turn back on");
+    }
+
+    /** Dolby was turned on by the user while Mi Sound was on: the last one turned on wins. */
+    private synchronized void yieldToDolby() {
+        if (!requested() || dolby.state() != DolbySwitch.State.ON) return;
+        Log.i(TAG, "Dolby was turned on, turning Mi Sound off");
+        prefs.edit().remove(RESTORE_DOLBY).apply();
+        setEnabled(false);
     }
 
     private boolean normalAudioMode() {
@@ -187,6 +231,7 @@ public final class MiSoundController {
         try {
             audio.registerAudioDeviceCallback(deviceListener, new Handler(Looper.getMainLooper()));
             listenersRegistered = true;
+            dolby.observe(dolbyObserver);
         } catch (RuntimeException e) {
             audio.removeOnModeChangedListener(modeListener);
             throw e;
@@ -196,6 +241,7 @@ public final class MiSoundController {
     private void removeListeners() {
         if (!listenersRegistered) return;
         listenersRegistered = false;
+        dolby.stopObserving(dolbyObserver);
         try { audio.unregisterAudioDeviceCallback(deviceListener); }
         catch (RuntimeException e) { Log.w(TAG, "Device listener removal failed", e); }
         try { audio.removeOnModeChangedListener(modeListener); }
@@ -229,6 +275,7 @@ public final class MiSoundController {
             saveRequested(false);
             boolean ok = releaseEffect();
             removeListeners();
+            restoreDolby();
             failed = previousUnknown || !ok;
             return !failed;
         }
@@ -237,6 +284,7 @@ public final class MiSoundController {
             if (activeConfirmed()) return true;
             if (!releaseEffect()) throw new IllegalStateException("Previous effect cleanup failed");
             registerListeners();
+            turnDolbyOff();
             effect = new DiracSound(0, 0);
             if (!effect.hasControl()) throw new IllegalStateException("Effect control unavailable");
             effect.setMasterEnabled(true);
@@ -283,6 +331,7 @@ public final class MiSoundController {
         saveRequested(false);
         releaseEffect();
         removeListeners();
+        restoreDolby();
         failed = true;
     }
 
