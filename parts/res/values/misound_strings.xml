@@ -6,9 +6,6 @@
     <string name="dirac_summary">10-band equaliser, 3D Surround &amp; Xiaomi acoustics</string>
     <string name="dirac_headset_title">Earphone model</string>
     <string name="dirac_preset_title">Graphic equaliser</string>
-    <string name="dirac_hifi_enable_title">Hi-Fi DAC</string>
-    <string name="dirac_hifi_title">Hi-Fi</string>
-    <string name="dirac_hifi_summary">Reduce noise and distortion for wired audio</string>
     <string name="misound_hub_tab">Mi Sound</string>
     <string name="misound_eq_tab">Equaliser</string>
     <string name="misound_eq_title">Graphic equaliser</string>
@@ -26,7 +23,7 @@
     <string name="misound_soundid_summary">Personalised multi-band acoustic tuning</string>
     <string name="misound_scenario_header">Acoustic scenario</string>
     <string name="misound_engine_header">Sound engine &amp; spatial</string>
-    <string name="misound_hardware_header">DAC &amp; earphones</string>
+    <string name="misound_hardware_header">Earphones</string>
     <string name="misound_route_speaker">Stereo speakers</string>
     <string name="misound_route_wired">Wired headphones</string>
     <string name="misound_route_usb">USB audio</string>
@@ -89,7 +86,6 @@
     <string name="misound_effect_error">The effect did not confirm the requested change. Audio tuning is disabled.</string>
     <string name="misound_paused">Audio tuning is paused during calls.</string>
     <string name="misound_audio_mode_note">Mi Sound only controls media audio during normal audio mode. It does not change audio routing. Availability depends on the current audio HAL and connected device.</string>
-    <string name="misound_hifi_wired_only">Hi-Fi requires a supported wired headphone route.</string>
     <string name="misound_route_unknown">Current route unavailable</string>
     <string name="misound_preset">Equaliser preset</string>
     <string name="misound_band">%1$s Hz</string>

@@ -49,7 +49,6 @@ public final class MiSoundController {
     private static final String SPATIAL = "misound_3d_surround";
     private static final String WIDTH = "misound_surround_level";
     private static final String VOCAL = "misound_vocal_level";
-    private static final String HIFI = "misound_hifi";
     private static final String SOUND_ID = "misound_sound_id_profile";
 
     private static final float[][] SOUND_ID_CURVES = {
@@ -72,12 +71,7 @@ public final class MiSoundController {
     private final AudioManager audio;
     private DiracSound effect;
     private boolean listenersRegistered;
-    private boolean routeMonitoring;
-    private boolean hifiApplied;
     private boolean failed;
-
-    private final AudioManager.OnDevicesForAttributesChangedListener routeListener =
-            (attributes, devices) -> reconcileSession();
 
     private final AudioManager.OnModeChangedListener modeListener = mode -> {
         reconcileSession();
@@ -193,13 +187,6 @@ public final class MiSoundController {
         try {
             audio.registerAudioDeviceCallback(deviceListener, new Handler(Looper.getMainLooper()));
             listenersRegistered = true;
-            try {
-                audio.addOnDevicesForAttributesChangedListener(MEDIA, WORKER, routeListener);
-                routeMonitoring = true;
-            } catch (RuntimeException noPermission) {
-                // No permission escalation: Hi-Fi is unavailable without route monitoring.
-                Log.w(TAG, "Media route monitoring unavailable; Hi-Fi disabled", noPermission);
-            }
         } catch (RuntimeException e) {
             audio.removeOnModeChangedListener(modeListener);
             throw e;
@@ -209,11 +196,6 @@ public final class MiSoundController {
     private void removeListeners() {
         if (!listenersRegistered) return;
         listenersRegistered = false;
-        if (routeMonitoring) {
-            routeMonitoring = false;
-            try { audio.removeOnDevicesForAttributesChangedListener(routeListener); }
-            catch (RuntimeException e) { Log.w(TAG, "Route listener removal failed", e); }
-        }
         try { audio.unregisterAudioDeviceCallback(deviceListener); }
         catch (RuntimeException e) { Log.w(TAG, "Device listener removal failed", e); }
         try { audio.removeOnModeChangedListener(modeListener); }
@@ -234,10 +216,7 @@ public final class MiSoundController {
             }
             if (!activeConfirmed()) {
                 failClosed(null);
-                return;
             }
-            boolean wanted = prefs.getBoolean(HIFI, false) && hifiAvailable();
-            if (wanted != hifiApplied) applyHifi(wanted);
         } catch (RuntimeException e) {
             failClosed(e);
         }
@@ -277,17 +256,6 @@ public final class MiSoundController {
 
     private boolean releaseEffect() {
         boolean ok = true;
-        // Only clear the Hi-Fi mode this controller actually applied.
-        if (hifiApplied) {
-            try {
-                if (effect != null && effect.hasControl()) effect.setHifiMode(0);
-                audio.setParameters("hifi_mode=false");
-            } catch (RuntimeException e) {
-                ok = false;
-                Log.w(TAG, "Hi-Fi cleanup failed", e);
-            }
-            hifiApplied = false;
-        }
         if (effect != null) {
             DiracSound old = effect;
             effect = null;
@@ -345,7 +313,6 @@ public final class MiSoundController {
         effect.setVocalLevel(vocal());
         effect.set3dSurround(spatial() ? 1 : 0);
         applySoundId(soundId());
-        if (prefs.getBoolean(HIFI, false) && hifiAvailable()) applyHifi(true);
     }
 
     private void applyScenario(int value) {
@@ -364,20 +331,6 @@ public final class MiSoundController {
         }
     }
 
-    private void applyHifi(boolean enabled) {
-        if (enabled && !hifiAvailable()) {
-            throw new IllegalStateException("Hi-Fi requires wired headphones");
-        }
-        effect.setHifiMode(enabled ? 1 : 0);
-        if (enabled) hifiApplied = true; // mark before the HAL call so failure releases it safely.
-        audio.setParameters("hifi_mode=" + enabled);
-        String response = audio.getParameters("hifi_mode");
-        if (!("hifi_mode=" + enabled).equals(response)) {
-            throw new IllegalStateException("Hi-Fi HAL state not confirmed");
-        }
-        hifiApplied = enabled;
-    }
-
     private void applyBands(float[] values) {
         for (int i = 0; i < DiracSound.EQ_BAND_COUNT; i++) effect.setLevel(i, values[i]);
     }
@@ -393,10 +346,6 @@ public final class MiSoundController {
     public synchronized int vocal() { return clamp(prefs.getInt(VOCAL, 3), 0, 10); }
     public synchronized int soundId() { return clamp(prefs.getInt(SOUND_ID, 0), 0, 4); }
     public synchronized boolean spatial() { return prefs.getBoolean(SPATIAL, false); }
-    public synchronized boolean hifi() { return hifiApplied; }
-    public synchronized boolean hifiAvailable() {
-        return routeMonitoring && route() == Route.WIRED;
-    }
     public synchronized float[] bands() { return parseBands(prefs.getString(BANDS, "")); }
 
     public synchronized boolean setHeadset(int value) {
@@ -423,10 +372,6 @@ public final class MiSoundController {
     public synchronized boolean setSpatial(boolean value) {
         return change(() -> effect.set3dSurround(value ? 1 : 0),
                 prefs.edit().putBoolean(SPATIAL, value));
-    }
-    public synchronized boolean setHifi(boolean value) {
-        if (value && !hifiAvailable()) return false;
-        return change(() -> applyHifi(value), prefs.edit().putBoolean(HIFI, value));
     }
     public synchronized boolean setBand(int index, float value) {
         if (index < 0 || index >= DiracSound.EQ_BAND_COUNT || !Float.isFinite(value)

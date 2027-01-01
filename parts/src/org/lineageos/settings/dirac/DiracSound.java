@@ -34,7 +34,6 @@ public class DiracSound extends AudioEffect {
     public static final int PARAM_MUSIC = 4;
     public static final int PARAM_MOVIE = 5;
     public static final int PARAM_MOVIE_MODE = 7;
-    public static final int PARAM_HIFI = 8;
     public static final int PARAM_SCENARIO = 15;
     public static final int PARAM_SURROUND_LEVEL = 16;
     public static final int PARAM_VOCAL_LEVEL = 17;
@@ -114,10 +113,6 @@ public class DiracSound extends AudioEffect {
         }
         float clamped = Float.isFinite(level) ? Math.max(EQ_MIN_DB, Math.min(EQ_MAX_DB, level)) : 0f;
         setBandFloatParam(PARAM_EQ_LEVEL, band, clamped);
-    }
-
-    public void setHifiMode(int mode) {
-        setIntParam(PARAM_HIFI, mode);
     }
 
     public void setScenario(int scenario) {

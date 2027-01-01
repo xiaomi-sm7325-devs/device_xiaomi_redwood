@@ -82,8 +82,6 @@ private data class AudioState(
     val width: Int = 5,
     val vocal: Int = 3,
     val soundId: Int = 0,
-    val hifi: Boolean = false,
-    val hifiAvailable: Boolean = false,
 )
 
 private fun readState(c: MiSoundController?): AudioState =
@@ -92,8 +90,7 @@ private fun readState(c: MiSoundController?): AudioState =
         status = c.status(), route = c.route(), requested = c.requested(),
         headset = c.headset(), scenario = c.scenario(), preset = c.preset(),
         bands = c.bands().toList(), spatial = c.spatial(), width = c.width(),
-        vocal = c.vocal(), soundId = c.soundId(), hifi = c.hifi(),
-        hifiAvailable = c.hifiAvailable(),
+        vocal = c.vocal(), soundId = c.soundId(),
     ) }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -286,13 +283,6 @@ fun MiSoundScreen() {
             stringResource(R.string.dirac_headset_title),
             selected(headsets, state.headset), controlsEnabled
         ) { sheet = 3 }
-        MasterSwitch(
-            title = stringResource(R.string.dirac_hifi_enable_title),
-            checked = state.hifi,
-            enabled = controlsEnabled && state.hifiAvailable,
-            onCheckedChange = { value -> apply { it.setHifi(value) } },
-        )
-        if (!state.hifiAvailable) InfoText(stringResource(R.string.misound_hifi_wired_only))
         InfoText(stringResource(R.string.misound_audio_mode_note))
     }
 
